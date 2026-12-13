@@ -84,6 +84,15 @@
   "claude-opus-5.5": {
     "anthropic": "claude-opus-5-5"
   },
+  "claude-haiku-5-5": {
+    "anthropic": "claude-haiku-5-5",
+    "openrouter": "anthropic/claude-haiku-5.5",
+    "bedrock": "anthropic.claude-haiku-5-5",
+    "vertexai": "claude-haiku-5-5"
+  },
+  "claude-haiku-5.5": {
+    "anthropic": "claude-haiku-5-5"
+  },
   "claude-haiku-4-5": {
     "anthropic": "claude-haiku-4-5-20251001",
     "openrouter": "anthropic/claude-haiku-4.5",
@@ -344,6 +353,9 @@
   "glm-5.3-flash": {
     "zhipu": "glm-5.3-flash",
     "openrouter": "z-ai/glm-5.3-flash"
+  },
+  "glm-5.4": {
+    "openrouter": "z-ai/glm-5.4"
   },
   "gpt-3.5-turbo": {
     "openai": "gpt-3.5-turbo",
@@ -607,9 +619,24 @@
   "grok-latest": {
     "xai": "grok-4.3"
   },
+  "grok-4.7": {
+    "xai": "grok-4.7",
+    "openrouter": "x-ai/grok-4.7",
+    "vertexai": "xai/grok-4.7"
+  },
   "kimi-k2-thinking": {
     "vertexai": "moonshotai/kimi-k2-thinking-maas",
     "openrouter": "moonshotai/kimi-k2-thinking"
+  },
+  "kimi-k3": {
+    "openrouter": "moonshotai/kimi-k3",
+    "bedrock": "global.moonshotai.kimi-k3"
+  },
+  "kimi-k3.1": {
+    "bedrock": "global.moonshotai.kimi-k3.1"
+  },
+  "kimi-k3.1-pro": {
+    "openrouter": "moonshotai/kimi-k3.1-pro"
   },
   "llama-3.3-70b-instruct": {
     "vertexai": "meta/llama-3.3-70b-instruct-maas",
@@ -679,5 +706,40 @@
   "qwen3-next-80b-a3b-thinking": {
     "vertexai": "qwen/qwen3-next-80b-a3b-thinking-maas",
     "openrouter": "qwen/qwen3-next-80b-a3b-thinking"
+  },
+  "ergo-1.0": {
+    "bedrock": "global.amazon.ergo-1.0",
+    "openrouter": "amazon/ergo-1.0"
+  },
+  "inkling-2-mini": {
+    "openrouter": "thinkingmachines/inkling-2-mini"
+  },
+  "inkling-2-small": {
+    "openrouter": "thinkingmachines/inkling-2-small"
+  },
+  "minimax-m4": {
+    "openrouter": "minimax/minimax-m4"
+  },
+  "mistral-large-4": {
+    "mistral": "mistral-large-4",
+    "openrouter": "mistralai/mistral-large-4-0"
+  },
+  "muse-ember": {
+    "openrouter": "meta/muse-ember"
+  },
+  "muse-wonder": {
+    "openrouter": "meta/muse-wonder"
+  },
+  "qwen4-35b-a3b": {
+    "openrouter": "qwen/qwen4-35b-a3b"
+  },
+  "qwen4-max": {
+    "openrouter": "qwen/qwen4-max"
+  },
+  "step-5": {
+    "openrouter": "stepfun/step-5"
+  },
+  "hy4": {
+    "openrouter": "tencent/hy4"
   }
 }
