@@ -223,6 +223,88 @@ func DefaultInfo(modelID, provider string) *Info {
 	})
 }
 
+// modelKey is the part of an id that names the model whoever serves it:
+// lower case, without the vendor path ("qwen/qwen4-max" -> "qwen4-max").
+func modelKey(id string) string {
+	id = strings.ToLower(id)
+	if i := strings.LastIndex(id, "/"); i >= 0 {
+		id = id[i+1:]
+	}
+	return id
+}
+
+// Borrow finds another provider's entry for the same model, for ids a local
+// or assume-models provider serves under its own name. It tries the id with
+// a tag joined on ("qwen4:35b" -> "qwen4-35b"), then without the tag
+// ("inkling-2-mini:latest"), each first exactly and then as the start of
+// exactly one model's name ("qwen4-35b" -> "qwen4-35b-a3b"). Nil when
+// nothing or more than one model matches.
+func (r *Registry) Borrow(modelID string) *Info {
+	key := modelKey(modelID)
+	keys := []string{strings.ReplaceAll(key, ":", "-")}
+	if name, _, tagged := strings.Cut(key, ":"); tagged {
+		keys = append(keys, name)
+	}
+	byKey := map[string][]*Info{}
+	for _, m := range r.All() {
+		// Variants (":free", "~latest", "@default") aren't the plain model.
+		if strings.ContainsAny(m.ID, ":~@") {
+			continue
+		}
+		k := modelKey(m.ID)
+		byKey[k] = append(byKey[k], m)
+	}
+	for _, k := range keys {
+		if c := byKey[k]; len(c) > 0 {
+			return preferredMatch(c)
+		}
+	}
+	for _, k := range keys {
+		var hits []string
+		for name := range byKey {
+			if strings.HasPrefix(name, k+"-") {
+				hits = append(hits, name)
+			}
+		}
+		if len(hits) == 1 {
+			return preferredMatch(byKey[hits[0]])
+		}
+		if len(hits) > 1 {
+			return nil
+		}
+	}
+	return nil
+}
+
+// AssumedInfo is the record for a model missing from provider's registry
+// entries: the same model's facts from another provider when Borrow finds
+// one (limits, modalities, capabilities, reasoning options; never pricing,
+// which is the other provider's), DefaultInfo otherwise. pyllym always
+// assumes the default.
+func (r *Registry) AssumedInfo(modelID, provider string) *Info {
+	ref := r.Borrow(modelID)
+	if ref == nil {
+		return DefaultInfo(modelID, provider)
+	}
+	from := ref.Provider + ":" + ref.ID
+	data := ref.Map()
+	data["id"], data["provider"] = modelID, provider
+	data["pricing"] = map[string]any{}
+	// Assumed models have always claimed streaming; keep that.
+	if !ref.IsStreaming() {
+		data["capabilities"] = append(data["capabilities"].([]any), "streaming")
+	}
+	md := map[string]any{
+		"warning":       "Assuming model exists, capabilities borrowed from " + from,
+		"borrowed_from": from,
+	}
+	if ro, ok := ref.Metadata["reasoning_options"]; ok {
+		md["reasoning_options"] = ro
+	}
+	data["metadata"] = md
+	return NewInfo(data)
+}
+
 // Supports reports a capability.
 func (i *Info) Supports(capability string) bool { return slices.Contains(i.Capabilities, capability) }
 

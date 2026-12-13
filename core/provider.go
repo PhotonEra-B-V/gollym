@@ -323,7 +323,9 @@ func NewProvider(spec *ProviderSpec, cfg *Config) (Provider, error) {
 }
 
 // ResolveModel finds a model and instantiates its provider (models.resolve).
-// Local providers and providers that assume models exist accept any id.
+// Local providers and providers that assume models exist accept any id; an
+// id missing from the registry borrows another provider's record of the same
+// model when there is one (Registry.AssumedInfo).
 func ResolveModel(modelID, provider string, assumeExists bool, cfg *Config) (*Info, Provider, error) {
 	if cfg == nil {
 		cfg = Global()
@@ -350,7 +352,7 @@ func ResolveModel(modelID, provider string, assumeExists bool, cfg *Config) (*In
 		if m, err := Models().Find(modelID, provider); err == nil {
 			model = m
 		} else {
-			model = DefaultInfo(modelID, spec.Slug)
+			model = Models().AssumedInfo(modelID, spec.Slug)
 		}
 	} else {
 		m, err := Models().Find(modelID, provider)
