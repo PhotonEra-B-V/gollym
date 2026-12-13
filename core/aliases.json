@@ -617,7 +617,7 @@
     "xai": "grok-4.3"
   },
   "grok-latest": {
-    "xai": "grok-4.3"
+    "xai": "grok-4.7"
   },
   "grok-4.7": {
     "xai": "grok-4.7",
