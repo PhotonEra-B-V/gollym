@@ -1,0 +1,15 @@
+# Weekly Go module updates. Minor and patch bumps arrive as one PR; majors
+# come separately because they usually need code changes.
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      go-minor-patch:
+        update-types:
+          - minor
+          - patch
